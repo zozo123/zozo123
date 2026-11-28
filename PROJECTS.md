@@ -38,8 +38,8 @@ Items below are grouped by what they actually demonstrate. 'Prototype', 'simulat
 
 ### Computational science, research and evaluations (10)
 
-- **[boltzmann-mapreduce](https://github.com/zozo123/boltzmann-mapreduce)** — Evidence-aware reduction prototype and arXiv:2607.09689 paper; caller-provided evidence IDs and lineage are not a complete dependence model.
-- **[threebody-closing-the-open](https://github.com/zozo123/threebody-closing-the-open)** — Three-body orbit-continuation and Floquet-stability research code and draft paper. Work in progress; completeness applies only to a bounded sampled domain.
+- **[boltzmann-mapreduce](https://github.com/zozo123/boltzmann-mapreduce)** — Evidence-aware reduction prototype, [arXiv:2607.09689](https://arxiv.org/abs/2607.09689), and [PDF](https://zozo123.github.io/boltzmann-mapreduce/evidence-aware-reduction.pdf); caller-provided evidence IDs and lineage are not a complete dependence model.
+- **[threebody-closing-the-open](https://github.com/zozo123/threebody-closing-the-open)** — Three-body orbit-continuation and Floquet-stability research code and Letter manuscript (*Continuation Geometry Resolves Apparent Branch Splitting in Unequal-Mass Three-Body Orbits*). Work in progress; completeness applies only to a bounded sampled domain.
 - **[gemma-to-jev](https://github.com/zozo123/gemma-to-jev)** — Rust/Candle Gemma 3 typed-decision research prototype; measured local results and explicit warning about packed-sheet semantic interference.
 - **[fly-fruit-fly](https://github.com/zozo123/fly-fruit-fly)** — SuperFly prototype: fruit-fly connectome-derived RNN controlling a Flybody simulation; selected successful flight and reported 5/10 test flights.
 - **[t2t-vs-grch38](https://github.com/zozo123/t2t-vs-grch38)** — Reproducible GRCh38 vs T2T-CHM13 sequence-composition comparison. CpG-rule windows are not annotated CpG islands.
@@ -87,8 +87,8 @@ Items below are grouped by what they actually demonstrate. 'Prototype', 'simulat
 - **[microservices-to-microcells](https://github.com/zozo123/microservices-to-microcells)** — Architecture proposal for bounded execution tasks and durable workflows.
 - **[intel-story](https://github.com/zozo123/intel-story)** — Opinion infographic on Intel strategic decisions and execution.
 - **[airflow-sandbox-townhall](https://github.com/zozo123/airflow-sandbox-townhall)** — Slides for the July 2026 Apache Airflow virtual town hall on ephemeral task sandboxes.
-- **[nyc-talk](https://github.com/zozo123/nyc-talk)** — Deck, paper and lab for the October 2026 Zenity talk on sandbox non-escape failures.
-- **[cam-talk-london-26](https://github.com/zozo123/cam-talk-london-26)** — LaTeX slides and references for the October 15 Cambridge Systems Research Group seminar.
+- **[nyc-talk](https://github.com/zozo123/nyc-talk)** — Deck, [written paper (`paper.pdf`)](https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf), and scripted-agent lab for the October 2026 Zenity talk on sandbox non-escape failures.
+- **[cam-talk-london-26](https://github.com/zozo123/cam-talk-london-26)** — Seminar slides and two companion research papers: [Speculative Sandboxes (`acceptance-aware-forkable-compute.pdf`)](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/acceptance-aware-forkable-compute.pdf) and [Evidence Frontiers (`evidence-frontiers.pdf`)](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf), with executable equation audits.
 - **[llmday-2026-show-visuals](https://github.com/zozo123/llmday-2026-show-visuals)** — Public presentation assets for LLMday NYC 2026; repository metadata does not include a description.
 - **[free-intelligence](https://github.com/zozo123/free-intelligence)** — Film and essay about model answers versus agent harnesses, plus a Cline CLI wrapper.
 - **[stochastic-cpu](https://github.com/zozo123/stochastic-cpu)** — Opinion essay about cloud infrastructure, cache hierarchy and AI-agent economics.

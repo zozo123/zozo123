@@ -1,50 +1,99 @@
 # Yossi Eliaz
 
-**Principal Engineer, AI Systems · [Incredibuild](https://incredibuild.com/)**
+**Principal Engineer, AI Systems · [Incredibuild](https://incredibuild.com/)** &nbsp;·&nbsp; PhD Physics · HIT Senior Lecturer
 
-[incredibuild.com](https://incredibuild.com/) · [islo.dev](https://islo.dev/) · [Writing & experiments](https://zozo123.github.io/) · [Professional site](https://yossieliaz.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/) · [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ)
+[incredibuild.com](https://incredibuild.com/) · [islo.dev](https://islo.dev/) · [Collected Works](https://zozo123.github.io/) · [Professional Site](https://yossieliaz.netlify.app/) · [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/)
 
-*Secure agent execution · workspace concurrency · CI/build performance · computational science*
+[Systems & Proof](#selected-systems--production-proof) · [Papers & Preprints](#papers-preprints--manuscripts) · [Upstream OSS (171)](#upstream-open-source-contributions) · [Science & Benchmarks](#benchmarks-prototypes--science) · [Talks & Teaching](#talks-2026--teaching)
 
-When AI agents write and run code at scale, the bottleneck shifts from token generation to **trustworthy execution**: containing untrusted commands, preventing stale reads across parallel workers, cutting build/CI wait time, and refusing unverified results. My public work focuses on those layers across upstream open-source contributions, standalone systems tooling, and computational research.
+> **Thesis:** When coding and research agents generate changes faster than humans can review them, the bottleneck moves from token generation to **trustworthy execution** — containing side effects, preventing stale workspace reads, cutting CI and build wait time, and separating execution fan-out from independent statistical or formal verification.
 
-## Selected work — start here
+---
 
-| Layer | Project | Mechanism & what it establishes | Status / evidence |
+## Selected systems & production proof
+
+| Layer | Project | Mechanism & verified scope | Status / evidence |
 | --- | --- | --- | --- |
-| Execution isolation | **[Apache Airflow `SandboxToolset`](https://github.com/apache/airflow/pull/68847)** | Shell/file tools execute agent code in disposable sandboxes outside worker processes (`#68847` + backends) | **Merged upstream** ([22 Airflow PRs](UPSTREAM.md#apacheairflow--22-merged)) |
-| Workspace concurrency | **[ForgeFS](https://github.com/zozo123/forgefs)** | BLAKE3 workspace store: snapshot-pinned sessions, read-dependency check-in refusal, conflict-preserving forks | **Pre-1.0 CLI (`v0.4.0`)**, tested durability; not POSIX/FUSE |
-| Reproducible builds & review | **[Bazel](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** | Deterministic `bazel-distfile.tar` ordering, Merkle digest scratch buffer, paginated fail-closed review labeling | **7 landed via Copybara** (`f4f4888`, `d97111e`, `a7c4e98`) |
-| Agent & CI wait profiling | **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** & **[Cache Is King](https://github.com/zozo123/cache-is-king)** | Local Go profilers for Codex/Claude/Cursor CI & build stalls, BuildKit reuse, and Linux page-cache refaults | **Go CLIs (`v0.1.0`)**, local traces & telemetry |
-| Verified kernel/eBPF tasks | **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)** | Linux & eBPF coding tasks (Harbor format) graded by CBMC proofs, model checking, and in-kernel tests | **Open benchmark suite** with per-reward receipts |
-| Approval-gated workflow | **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** | Airflow-orchestrated issue-to-PR pipeline preserving approved intent, checks, and repair debt | **Alpha** (offline fixture replay; [run modes](https://github.com/zozo123/ariflow-swfactory#choose-a-run)) |
-| Computational science | **[Tumor Cell Identity (`iScience`)](https://doi.org/10.1016/j.isci.2026.115139)** & **[`boltzmann-mapreduce`](https://github.com/zozo123/boltzmann-mapreduce)** | Patient-specific malignancy across 14 cancer types; evidence-aware reducer with tracked lineage | **Peer-reviewed paper** (`iScience 2026`) & **[arXiv:2607.09689](https://arxiv.org/abs/2607.09689)** |
+| **Execution isolation** | **[Apache Airflow `SandboxToolset`](https://github.com/apache/airflow/pull/68847)** | Shell/file tools run generated agent code outside worker processes + Islo, Boat, OpenSandbox, and OpenShell backends | **Merged upstream** ([22 Airflow PRs](UPSTREAM.md#apacheairflow--22-merged)) |
+| **Workspace concurrency** | **[ForgeFS](https://github.com/zozo123/forgefs)** | BLAKE3 content-addressed workspaces: snapshot-pinned sessions, check-in refusal on stale reads, and conflict-preserving forks | **Pre-1.0 Rust CLI (`v0.4.0`)**, tested durability; not POSIX/FUSE |
+| **Build & review integrity** | **[Bazel](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** | Deterministic `bazel-distfile.tar` ordering, remote-execution Merkle scratch buffer, paginated fail-closed review labeling | **7 landed via Copybara** (`f4f4888`, `d97111e`, `a7c4e98`) |
+| **Formal & kernel grading** | **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)** | 6 Linux & eBPF agent tasks (Harbor format) graded by CBMC proofs, model checking, and Linux kernel verifier (`0/71` wrong accepted; `85/85` valid) | **Open suite** ([live site](https://zozo123.github.io/deltaos-gym/), per-reward receipts) |
+| **Agent & CI wait profiling** | **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** & **[Cache Is King](https://github.com/zozo123/cache-is-king)** | Local Go profilers exposing Codex/Claude/Cursor CI stalls, BuildKit layer invalidation, and Linux page-cache refaults | **Go CLIs (`v0.1.0`)**, local traces & telemetry |
+| **Approval-gated workflows** | **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** | Issue-to-reviewed-PR orchestration preserving approved intent, tests, and repair ledger | **Alpha** (offline fixture replay; [run modes](https://github.com/zozo123/ariflow-swfactory#choose-a-run)) |
+
+---
+
+## Papers, preprints & manuscripts
+
+### Forkable compute, sandboxes & agent verification
+
+| Paper | Venue / Date | Core idea & scope | Artifacts |
+| --- | --- | --- | --- |
+| **Evidence-Aware MapReduce for Forkable Compute: Separating Execution Fan-Out from Independent Evidence** | `arXiv:2607.09689` · 2026 | Snapshot-forked branches share prompts, repos, and ancestors, so naive pooling mistakes repetition for agreement. Introduces associative inverse-information Gaussian/Wald reduction, strict `evidence_ids` overlap refusal, fork lineage, and Cochran's $Q$ residual $\Delta$. | [arXiv](https://arxiv.org/abs/2607.09689) · [PDF](https://zozo123.github.io/boltzmann-mapreduce/evidence-aware-reduction.pdf) · [Explorer](https://zozo123.github.io/boltzmann-mapreduce/#explorer) · [Code](https://github.com/zozo123/boltzmann-mapreduce) |
+| **Speculative Sandboxes for Agentic Development: When to Fork, What to Verify, and When to Stop** | Cambridge SRG companion · Oct 2026 | Separates hard state/fidelity/authority admission gates from speculative economics, correlated-success conditional chain rules, and controller-authenticated receipts (`acceptance-aware-forkable-compute.pdf`). Finite-world model & audited equations; runtime gains unmeasured. | [5-page PDF](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/acceptance-aware-forkable-compute.pdf) · [Math Audit & Ref](https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes) |
+| **Evidence Frontiers: Physics-Guided Speculative Sandboxes for Agentic Development** | Cambridge SRG follow-up · Oct 2026 | Decouples a private *execution frontier* from a controller-owned *trusted evidence frontier*, connecting committor/VOI scheduling and paired CRN designs while preventing adaptive selection bias (`evidence-frontiers.pdf`). Theoretical design + equation audit. | [4-page PDF](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf) · [Equation Audit](https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes/physics-guided) |
+| **Your Agent Escaped Without Escaping the Sandbox** | Zenity NYC · Oct 2026 | Written paper & replayable bubblewrap/mount/loopback-HTTP controller study across the four sandbox doors (*key, folder, wire, verdict*) showing how workspace edits can invert a read-only checker unless truth lives outside. | [Paper PDF](https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf) · [Deck & Lab](https://github.com/zozo123/nyc-talk) |
+
+### Computational science, genomics & physics
+
+| Manuscript / publication | Venue | Focus & role | Record |
+| --- | --- | --- | --- |
+| **A unique malignant cell type per patient tumor encoded in each cancer cell transcriptome** | *iScience* · 2026 | Coauthor (methodology & computational analyses across 14 cancer types) | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13010111/) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/41884004/) · [DOI](https://doi.org/10.1016/j.isci.2026.115139) |
+| **CaXML: Chemistry-informed machine learning explains mutual changes between protein conformations and calcium ions** | *Protein Science* · 2025 | Coauthor; structural and topological ML for calcium-binding proteins | [Wiley](https://onlinelibrary.wiley.com/doi/10.1002/pro.70023) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/39865355/) |
+| **Continuation Geometry Resolves Apparent Branch Splitting in Unequal-Mass Three-Body Orbits** | Letter manuscript (WIP, with Ori Chamo) | 60-digit Floquet stability (+1 & Krein Hamiltonian–Hopf) and continuation over the Li–Li–Liao catalog (`arXiv:2007.10184`) with explicit completeness bounds | [Code & LaTeX](https://github.com/zozo123/threebody-closing-the-open) |
+
+<details>
+<summary>Earlier peer-reviewed publications (2018–2023) & PhD dissertation — 11 works</summary>
+
+- **Chromatin alternates between A and B compartments at kilobase scale for subgenic organization** — *Nature Communications* (2023) · [Nature](https://www.nature.com/articles/s41467-023-38429-1) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/37280210/)
+- **The ENCODE uniform analysis pipelines** — *bioRxiv / Research Square* (2023) · [bioRxiv](https://doi.org/10.1101/2023.04.04.535623) · [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC10371165/)
+- **OffRisk: a Docker image for annotating CRISPR off-target sites in the human genome** — *Bioinformatics Advances* (2023) · [Oxford Academic](https://academic.oup.com/bioinformaticsadvances/article/3/1/vbad138/7295524) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/37840905/)
+- **CTCF loss has limited effects on global genome architecture in Drosophila despite critical regulatory functions** — *Nature Communications* (2021) · [Nature](https://www.nature.com/articles/s41467-021-21366-2) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/33579945/)
+- **A genome-scale CRISPR Cas9 dropout screen identifies synthetically lethal targets in SRC-3 inhibited cancer cells** — *Communications Biology* (2021) · [Nature](https://www.nature.com/articles/s42003-021-01929-1) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/33767353/)
+- **Forecasting Avalanches in Branched Actomyosin Networks with Network Science and Machine Learning** — *Journal of Physical Chemistry B* (2021) · [ACS](https://pubs.acs.org/doi/10.1021/acs.jpcb.1c04792)
+- **The role of the Arp2/3 complex in shaping the dynamics and structures of branched actomyosin networks** — *PNAS* (2020) · [PNAS](https://www.pnas.org/doi/10.1073/pnas.1922494117) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/32354995/)
+- **Insights from graph theory on the morphologies of actomyosin networks with multilinkers** — *Physical Review E* (2020) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/33466104/)
+- **Drug-induced PD-L1 expression and cell stress response in breast cancer cells can be balanced by drug combination** — *Scientific Reports* (2019) · [Nature](https://www.nature.com/articles/s41598-019-51537-7) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/31641154/)
+- **Impact of hydrodynamic interactions on protein folding rates depends on temperature** — *Physical Review E* (2018) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29776093/)
+- **Physics of Self-assembly in Complex Matter** — PhD Dissertation, University of Houston (2020) · [ProQuest](https://search.proquest.com/openview/04865b477093cbcba3aecd4d02eb4dab/1?pq-origsite=gscholar&cbl=18750&diss=y)
+
+</details>
+
+---
 
 ## Upstream open-source contributions
 
-**164 merged authored PRs** via [GitHub search](https://github.com/search?type=pullrequests&q=author%3Azozo123+is%3Apr+is%3Amerged+-user%3Azozo123+-user:islo-labs+-user%3AIncredibuild-RND+-user%3AEASS-PART-A-2026-X+-user%3AEASS-HIT-PART-B+-user%3AEASS-HIT-PART-A-2024-CLASS-V+-user%3AQuBind), plus **[7 Bazel PRs](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** landed through Copybara (**171 landed total** across **37 external repositories**; **136 in 2026** — verified November 28, 2026). [Full catalog, open PRs, and counting methodology](UPSTREAM.md).
+**164 merged authored PRs** via [GitHub search](https://github.com/search?type=pullrequests&q=author%3Azozo123+is%3Apr+is%3Amerged+-user%3Azozo123+-user%3Aislo-labs+-user%3AIncredibuild-RND+-user%3AEASS-PART-A-2026-X+-user%3AEASS-HIT-PART-B+-user%3AEASS-HIT-PART-A-2024-CLASS-V+-user%3AQuBind), plus **[7 Bazel PRs](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** landed through Copybara (**171 landed total** across **37 external repositories**; **136 in 2026** — verified November 28, 2026). [Full ledger, 13 open PRs, and counting methodology](UPSTREAM.md).
 
-- **[Apache Airflow — 22 merged PRs](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged):** [`SandboxToolset`](https://github.com/apache/airflow/pull/68847) and backends ([Islo](https://github.com/apache/airflow/pull/71672), [Boat](https://github.com/apache/airflow/pull/71725), [OpenSandbox](https://github.com/apache/airflow/pull/71676), [OpenShell](https://github.com/apache/airflow/pull/73961)); CI image/dependency speedups ([#73997](https://github.com/apache/airflow/pull/73997), [#74173](https://github.com/apache/airflow/pull/74173), [#74466](https://github.com/apache/airflow/pull/74466)); Databricks Unity table/Genie operators ([#74191](https://github.com/apache/airflow/pull/74191), [#76156](https://github.com/apache/airflow/pull/76156), [#76157](https://github.com/apache/airflow/pull/76157)).
-- **[OpenClaw Crabbox — 66 merged PRs](https://github.com/openclaw/crabbox/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged) & [OpenClaw core — 4](https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged):** Delegated sandbox providers, [lease heartbeats](https://github.com/openclaw/crabbox/pull/1707), [identity binding](https://github.com/openclaw/crabbox/pull/1158), [bounded shards](https://github.com/openclaw/crabbox/pull/2935), [HTTP/2 pinned-dispatch SSRF fix](https://github.com/openclaw/openclaw/pull/61777), and [Docker apt key pinning](https://github.com/openclaw/openclaw/pull/74254).
-- **Build tools, shells & runtimes:** **[Bazel — 7 landed](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** · **[Nushell — 7 merged](https://github.com/nushell/nushell/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** (parallel `fmt`/Clippy CI, crate-only caching, test sleep fixes, deadlock fix) · **[Omnigent — 4 merged](https://github.com/omnigent-ai/omnigent/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[Zed — 2 merged](https://github.com/zed-industries/zed/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** (`sccache` path normalization, SSH quoting) · **[Pydantic Monty](https://github.com/pydantic/monty/pull/147)** · **[Apache Spark authored commit](https://github.com/apache/spark/commit/56da062b59f8ae58faa81554c76de49937d2d232)** (UDF worker dispatch, outside the PR total).
-- **Data, SQL & earlier systems:** **[SQLFluff (13)](https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[balena-engine (11)](https://github.com/balena-os/balena-engine/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[straw (5)](https://github.com/aidenlab/straw/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[axios](https://github.com/axios/axios/pull/10806)** · **[networkx](https://github.com/networkx/networkx/pull/5104)**.
+| Ecosystem | Landed | Representative contributions |
+| --- | ---: | --- |
+| **[apache/airflow](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** | 22 | [`SandboxToolset` (#68847)](https://github.com/apache/airflow/pull/68847), [Islo](https://github.com/apache/airflow/pull/71672) / [Boat](https://github.com/apache/airflow/pull/71725) / [OpenSandbox](https://github.com/apache/airflow/pull/71676) / [OpenShell](https://github.com/apache/airflow/pull/73961) backends, zstd CI stashes & snapshots ([#73997](https://github.com/apache/airflow/pull/73997), [#74173](https://github.com/apache/airflow/pull/74173)), Databricks operators ([#74191](https://github.com/apache/airflow/pull/74191), [#76156](https://github.com/apache/airflow/pull/76156), [#76157](https://github.com/apache/airflow/pull/76157)) |
+| **[openclaw/crabbox](https://github.com/openclaw/crabbox/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** & **[openclaw](https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** | 66 + 4 | Delegated sandbox providers, [lease heartbeats (#1707)](https://github.com/openclaw/crabbox/pull/1707), [identity binding (#1158)](https://github.com/openclaw/crabbox/pull/1158), [bounded shards (#2935)](https://github.com/openclaw/crabbox/pull/2935), [HTTP/2 pinned-dispatch SSRF fix (#61777)](https://github.com/openclaw/openclaw/pull/61777), [Docker apt key pinning (#74254)](https://github.com/openclaw/openclaw/pull/74254) |
+| **[bazelbuild/bazel](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** | 7 | [Merkle digest scratch buffer (#31993)](https://github.com/bazelbuild/bazel/pull/31993), [fail-closed paginated review labeler (#30359)](https://github.com/bazelbuild/bazel/pull/30359), [reproducible distfile (#30365)](https://github.com/bazelbuild/bazel/pull/30365), [locale-safe SSL monitor (#30363)](https://github.com/bazelbuild/bazel/pull/30363) |
+| **[nushell/nushell](https://github.com/nushell/nushell/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[omnigent](https://github.com/omnigent-ai/omnigent/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[zed](https://github.com/zed-industries/zed/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[monty](https://github.com/pydantic/monty/pull/147)** | 7 + 4 + 2 + 1 | Parallel `fmt`/Clippy CI, crate-only caching, `par-each` deadlock fix; `bwrap` helper lifetime (`#10058`); `sccache` path normalization & SSH quoting |
+| **[sqlfluff](https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[balena-engine](https://github.com/balena-os/balena-engine/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[straw](https://github.com/aidenlab/straw/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged)** · **[27 others](UPSTREAM.md)** | 13 + 11 + 5 + 29 | SQL dialects & rules; Docker/runc container engine builds; Python/MATLAB Hi-C genomics packaging; plus authored [Apache Spark UDF dispatch commit](https://github.com/apache/spark/commit/56da062b59f8ae58faa81554c76de49937d2d232) |
 
-## Original tools, prototypes, and science
+---
 
-To keep evidence clear, repositories below distinguish **working tools & proofs** from **scoped prototypes and scripted simulations** ([complete 73-project index](PROJECTS.md)):
+## Benchmarks, prototypes & science
 
-- **Systems & CLI tools:** **[ForgeFS](https://github.com/zozo123/forgefs)** (`v0.4.0` Rust workspace store) · **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** (Go CI/agent stall profiler) · **[Cache Is King](https://github.com/zozo123/cache-is-king)** (Go BuildKit/page-cache CLI) · **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)** (CBMC/in-kernel Linux/eBPF agent tasks) · **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** (alpha Airflow + gates).
-- **Scoped prototypes & simulations:** **[Gemma System One](https://github.com/zozo123/gemma-to-jev)** (Rust/Candle local typed-decision inference with documented semantic-isolation caveat) · **[Meta-harness on Islo](https://github.com/zozo123/meta-harness-on-islo)** (deterministic five-task scripted simulation + Islo stub, not an LLM benchmark) · **[GULI-SET](https://github.com/zozo123/GULI-SET)** (synthetic deterministic correlation-neglect benchmark).
-- **Computational science:** **[Evidence-Aware MapReduce](https://arxiv.org/abs/2607.09689)** ([implementation](https://github.com/zozo123/boltzmann-mapreduce)) · **[Three-Body Orbit Atlas](https://github.com/zozo123/threebody-closing-the-open)** (continuation & Floquet stability, WIP) · **[SuperFly](https://github.com/zozo123/fly-fruit-fly)** (connectome RNN flight controller) · **[T2T vs GRCh38](https://zozo123.github.io/t2t-vs-grch38/)** (chromosome-level sequence-composition audit).
+To keep evidence clear, experiments below explicitly distinguish empirical measurements from scoped prototypes and scripted simulations ([all 73 active original projects](PROJECTS.md)):
 
-## Talks, teaching & research (2026)
+- **Empirical compute & genomics:** **[Reference Broadcast by VM Snapshot](https://github.com/zozo123/genomics-sandboxes)** (24-chromosome GRCh38 scatter-gather via CoW snapshot/fork; [live receipts](https://zozo123.github.io/genomics-sandboxes/)) · **[T2T vs GRCh38](https://zozo123.github.io/t2t-vs-grch38/)** (per-chromosome composition & CpG-rule windows) · **[Open Physics Problems](https://zozo123.github.io/open-physics-problems/)** (112 tagged open problems & sprint protocol).
+- **Research prototypes & deterministic benchmarks:** **[Gemma System One](https://github.com/zozo123/gemma-to-jev)** (Rust/Candle typed-decision inference with documented semantic-isolation caveat) · **[SuperFly](https://github.com/zozo123/fly-fruit-fly)** (connectome-wired RNN flight controller, `5/10` test flights) · **[GULI-SET](https://github.com/zozo123/GULI-SET)** (synthetic deterministic benchmark for evidence laundering; calibration only) · **[Meta-harness on Islo](https://github.com/zozo123/meta-harness-on-islo)** (deterministic 5-task scripted simulation; not an LLM benchmark) · **[zozoBrain](https://github.com/zozo123/zozoBrain)** (hand-written 2,499-parameter decision network with verified edit history).
 
-- **[Airflow Summit](https://airflowsummit.org/sessions/2026/graphs-of-ai-coding/)** — *Graphs of AI Coding*: modeling codebase refactors as sandboxed map/reduce DAGs ([recording](https://www.youtube.com/watch?v=54Cfk91HNp8), [slides](https://airflowsummit.org/slides/2026/graphs-of-ai-coding.pdf)).
-- **[Cambridge Systems Research Group](https://www.cst.cam.ac.uk/seminars/list/273181)** — *Forkable Sandboxes*: copy-on-write branching and verification boundaries for AI software factories ([repo](https://github.com/zozo123/cam-talk-london-26)).
-- **[Zenity AI Agent Security Summit NYC](https://github.com/zozo123/nyc-talk)** — *Your Agent Escaped Without Escaping the Sandbox*: leaked credentials, shared mounts, egress, and unverified verdicts.
-- **[LLMday NYC](https://llmday.com/2026-nyc-q4/)** — *The Sandbox Is the Agent Runtime: What Breaks When Execution Becomes Disposable*.
-- **[Airflow Town Hall](https://zozo123.github.io/airflow-sandbox-townhall/)** — *A Sandbox Provider for Apache Airflow* ([recording](https://www.youtube.com/watch?v=cznc1tFYnMI)).
+---
+
+## Talks (2026) & teaching
+
+| Talk | Venue | Focus & materials |
+| --- | --- | --- |
+| **The Sandbox Is the Agent Runtime** | LLMday NYC · Oct 2026 | Lessons from thousands of disposable environments ([event page](https://llmday.com/2026-nyc-q4/)) |
+| **Your Agent Escaped Without Escaping the Sandbox** | Zenity AI Agent Security Summit · Oct 2026 | Four doors: key, folder, wire, verdict ([paper PDF](https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf), [repo](https://github.com/zozo123/nyc-talk)) |
+| **Forkable Sandboxes: The Runtime Layer for AI Software Factories** | Cambridge SRG Seminar · Oct 2026 | Copy-on-write branching, receipts & companion papers ([talks.cam](https://www.cst.cam.ac.uk/seminars/list/273181), [repo](https://github.com/zozo123/cam-talk-london-26)) |
+| **Graphs of AI Coding: Agentic MapReduce with Airflow's New Sandboxes** | Airflow Summit · Sep 2026 | Refactoring codebase DAGs across sandboxes ([recording](https://www.youtube.com/watch?v=54Cfk91HNp8), [slides](https://airflowsummit.org/slides/2026/graphs-of-ai-coding.pdf)) |
+| **A Sandbox Provider for Apache Airflow** | Airflow Town Hall · Jul 2026 | One ephemeral microVM per task attempt ([materials](https://zozo123.github.io/airflow-sandbox-townhall/), [video](https://www.youtube.com/watch?v=cznc1tFYnMI)) |
 
 Computational genomics and physical biology research with Baylor College of Medicine, Rice University, and Harvard Medical School; Senior Lecturer teaching [EASS at HIT](https://eass-part-a-2026-x.github.io/lecture-notes/).
 
-[Full 2026 writing & talks archive (zozo123.github.io)](https://zozo123.github.io/) · [All 73 active projects](PROJECTS.md) · [All 171 landed upstream PRs](UPSTREAM.md) · [CV (PDF)](https://yossieliaz.netlify.app/cv/Yossi-Eliaz-CV.pdf)
+[Full writing & talks archive](https://zozo123.github.io/) · [All 73 active projects](PROJECTS.md) · [All 171 landed upstream PRs](UPSTREAM.md) · [Research index](https://yossieliaz.netlify.app/research/) · [CV (PDF)](https://yossieliaz.netlify.app/cv/Yossi-Eliaz-CV.pdf)
