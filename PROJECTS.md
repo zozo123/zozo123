@@ -1,29 +1,32 @@
 # Public projects and repositories
 
-**Inventory verified: November 11, 2026.** This is a curated navigation page, not a claim that every repository is a production application.
+**Inventory verified: November 28, 2026.** This is a curated navigation page, not a claim that every repository is a production application.
 
-Public GitHub inventory: **277 public repositories** — **70 active original projects**, **34 active forks**, **11 archived originals**, and **162 archived forks**. Private repositories are deliberately excluded from this public index.
+Public GitHub inventory: **283 public repositories** — **73 active original projects**, **37 active forks**, **11 archived originals**, and **162 archived forks**. Private repositories are deliberately excluded from this public index.
 
 ## Start here
 
-- **[ForgeFS](https://github.com/zozo123/forgefs)** — released Rust systems tooling, with a candid performance and POSIX-boundary discussion.
-- **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** — alpha AI software-factory workflow with verifiable human gates and an offline replay.
-- **[Cache Is King](https://github.com/zozo123/cache-is-king)** and **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** — practical tools for diagnosing build/cache/agent latency.
-- **[Meta-harness on Islo](https://github.com/zozo123/meta-harness-on-islo)** — the most-starred original repository, but explicitly a scripted simulation, not a real-model benchmark.
-- **[Gemma System One](https://github.com/zozo123/gemma-to-jev)** — typed, local inference research prototype with reported timings and accuracy caveats.
-- **[Evidence-Aware MapReduce](https://github.com/zozo123/boltzmann-mapreduce)** — statistical reducer, traces and [arXiv paper](https://arxiv.org/abs/2607.09689).
+- **[ForgeFS](https://github.com/zozo123/forgefs)** — pre-1.0 Rust systems tooling (`v0.4.0`), with candid performance numbers and POSIX-boundary limits.
+- **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)** — Linux and eBPF coding tasks (Harbor format) graded by CBMC proofs, model checking, and in-kernel tests.
+- **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** — alpha AI software-factory workflow with verifiable human gates and an offline fixture replay.
+- **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** and **[Cache Is King](https://github.com/zozo123/cache-is-king)** — Go CLIs for profiling agent wait time, BuildKit cache reuse, and Linux page-cache refaults.
+- **[Evidence-Aware MapReduce](https://github.com/zozo123/boltzmann-mapreduce)** — statistical reducer with tracked evidence IDs, traces, and [arXiv:2607.09689](https://arxiv.org/abs/2607.09689).
 - **[T2T vs GRCh38](https://github.com/zozo123/t2t-vs-grch38)** and **[SuperFly](https://github.com/zozo123/fly-fruit-fly)** — computational-genomics and computational-neuroscience work.
+- **[Meta-harness on Islo](https://github.com/zozo123/meta-harness-on-islo)** — deterministic five-task harness-optimization simulation with scripted agents and an Islo stub (explicitly not a real-LLM benchmark).
 
-## All 70 active original public repositories
+## All 73 active original public repositories
 
 Items below are grouped by what they actually demonstrate. 'Prototype', 'simulation', 'proposal' and 'alpha' are meaningful limitations, not interchangeable with validated production integrations.
 
-### Tools, runtimes and integrations (12)
+### Tools, runtimes and integrations (15)
 
 - **[forgefs](https://github.com/zozo123/forgefs)** — Pre-1.0 Rust content-addressed workspaces; snapshot-pinned agent sessions, recorded reads and conflict-preserving forks. Released v0.4.0; not a POSIX filesystem.
+- **[deltaos-gym](https://github.com/zozo123/deltaos-gym)** — Linux and eBPF coding tasks for AI agents in Harbor format, graded by CBMC proofs, model checking, and in-kernel tests with a receipt for every reward.
 - **[ariflow-swfactory](https://github.com/zozo123/ariflow-swfactory)** — Alpha Airflow-orchestrated issue-to-reviewed-PR workflow with policy and human approval gates. Bundled local replay uses scripted fixtures, not live model calls.
 - **[cache-is-king](https://github.com/zozo123/cache-is-king)** — Go CLI (v0.1.0) for BuildKit cache diagnostics and Linux page-cache refaults; includes releases and local reports.
 - **[wasted-cycles](https://github.com/zozo123/wasted-cycles)** — Local-first Go profiler of build/test/CI wait time in coding-agent traces and GitHub Actions.
+- **[sandboxed-shell](https://github.com/zozo123/sandboxed-shell)** — Wrapper for running Snowflake CoCo CLI and Claude Code shell commands inside a local OpenShell or Islo cloud sandbox.
+- **[shirudo-codex-poc](https://github.com/zozo123/shirudo-codex-poc)** — Codex release gym POC with real npm, a disposable registry, and a live Shirudo policy change on Boat.
 - **[ibrowse-mcp](https://github.com/zozo123/ibrowse-mcp)** — Early read-only Go MCP server that attaches to an existing Chrome/Chromium session via CDP and records JSONL timelines.
 - **[airflow-provider-sandbox](https://github.com/zozo123/airflow-provider-sandbox)** — Experimental third-party Airflow provider with SandboxOperator/SandboxExecutor and multiple sandbox backends; not Apache Airflow core.
 - **[agentbox-provider-islo](https://github.com/zozo123/agentbox-provider-islo)** — Community AgentBox provider for Islo microVMs; npm 0.1.0 and newer SDK-v4 source code have different verification status.
@@ -119,7 +122,7 @@ Items below are grouped by what they actually demonstrate. 'Prototype', 'simulat
 - [verilog_final_project](https://github.com/zozo123/verilog_final_project) (archived original)
 - [xor-fractal-fb0](https://github.com/zozo123/xor-fractal-fb0) (archived original)
 
-### Active forks (34)
+### Active forks (37)
 
 Forking a repository is not equivalent to authoring its upstream code. The merged contributions are tracked separately in [UPSTREAM.md](UPSTREAM.md).
 
@@ -135,6 +138,7 @@ Forking a repository is not equivalent to authoring its upstream code. The merge
 - [awesome-temporal](https://github.com/zozo123/awesome-temporal) (active fork)
 - [bazel](https://github.com/zozo123/bazel) (active fork)
 - [cargo](https://github.com/zozo123/cargo) (active fork)
+- [coco-skills](https://github.com/zozo123/coco-skills) (active fork)
 - [composio-community-awesome-codex-skills](https://github.com/zozo123/composio-community-awesome-codex-skills) (active fork)
 - [crabbox](https://github.com/zozo123/crabbox) (active fork)
 - [itgoyo-awesome-agent-skills](https://github.com/zozo123/itgoyo-awesome-agent-skills) (active fork)
@@ -148,8 +152,10 @@ Forking a repository is not equivalent to authoring its upstream code. The merge
 - [omarchy](https://github.com/zozo123/omarchy) (active fork)
 - [omnigent](https://github.com/zozo123/omnigent) (active fork)
 - [openclaw](https://github.com/zozo123/openclaw) (active fork)
+- [pequalnp-proofs](https://github.com/zozo123/pequalnp-proofs) (active fork)
 - [pydantic-ai](https://github.com/zozo123/pydantic-ai) (active fork)
 - [rakazo](https://github.com/zozo123/rakazo) (active fork)
+- [sfquickstarts](https://github.com/zozo123/sfquickstarts) (active fork)
 - [skillmatic-ai-awesome-agent-skills](https://github.com/zozo123/skillmatic-ai-awesome-agent-skills) (active fork)
 - [spark](https://github.com/zozo123/spark) (active fork)
 - [sun.day](https://github.com/zozo123/sun.day) (active fork)
