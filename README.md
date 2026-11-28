@@ -2,7 +2,7 @@
 
 **Principal Engineer, AI Systems · [Incredibuild](https://incredibuild.com/)** &nbsp;·&nbsp; PhD Physics · HIT Senior Lecturer
 
-[incredibuild.com](https://incredibuild.com/) · [islo.dev](https://islo.dev/) · [Collected Works](https://zozo123.github.io/) · [Professional Site](https://yossieliaz.netlify.app/) · [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/)
+[incredibuild.com](https://incredibuild.com/) · [islo.dev](https://islo.dev/) · [Collected Works](https://zozo123.github.io/) · [Factories & Observatory](https://zozo123.github.io/#factories) · [Professional Site](https://yossieliaz.netlify.app/) · [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/)
 
 [Systems & Proof](#selected-systems--production-proof) · [Papers & Preprints](#papers-preprints--manuscripts) · [Upstream OSS (171)](#upstream-open-source-contributions) · [Science & Benchmarks](#benchmarks-prototypes--science) · [Talks & Teaching](#talks-2026--teaching)
 
@@ -19,7 +19,7 @@
 | **Build & review integrity** | **[Bazel](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** | Deterministic `bazel-distfile.tar` ordering, remote-execution Merkle scratch buffer, paginated fail-closed review labeling | **7 landed via Copybara** (`f4f4888`, `d97111e`, `a7c4e98`) |
 | **Formal & kernel grading** | **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)** | 6 Linux & eBPF agent tasks (Harbor format) graded by CBMC proofs, model checking, and Linux kernel verifier (`0/71` wrong accepted; `85/85` valid) | **Open suite** ([live site](https://zozo123.github.io/deltaos-gym/), per-reward receipts) |
 | **Agent & CI wait profiling** | **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** & **[Cache Is King](https://github.com/zozo123/cache-is-king)** | Local Go profilers exposing Codex/Claude/Cursor CI stalls, BuildKit layer invalidation, and Linux page-cache refaults | **Go CLIs (`v0.1.0`)**, local traces & telemetry |
-| **Approval-gated workflows** | **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** | Issue-to-reviewed-PR orchestration preserving approved intent, tests, and repair ledger | **Alpha** (offline fixture replay; [run modes](https://github.com/zozo123/ariflow-swfactory#choose-a-run)) |
+| **Approval-gated workflows** | **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** | Issue-to-reviewed-PR orchestration preserving approved intent, tests, and repair ledger | **Alpha** (offline replay; [run modes](https://github.com/zozo123/ariflow-swfactory#choose-a-run) · [methodology & physics](https://zozo123.github.io/liquid-software-factory/)) |
 
 ---
 
