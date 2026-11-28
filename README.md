@@ -8,9 +8,15 @@
 
 I work on execution infrastructure for AI coding and research agents: isolated environments, reusable snapshots, build and dependency caches, evidence, and recovery. Earlier work spans Linux/container systems, autonomous-driving ML, and computational genomics. I hold a PhD in physics and teach software engineering at HIT.
 
+**Start here:**
+
+- **[Apache Airflow (`SandboxToolset`)](https://github.com/apache/airflow/pull/68847)** — sandboxed shell and file tools accepted upstream so generated agent code executes outside Airflow worker processes.
+- **[Bazel (`d97111e`, `f4f4888`)](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** — reproducible source archive ordering and paginated, fail-closed review labeling landed through Copybara.
+- **[ForgeFS (`v0.4.0`)](https://github.com/zozo123/forgefs)** — pre-1.0 Rust workspaces that preserve losing concurrent agent work as forks and refuse check-ins on stale read dependencies.
+
 ## Open source contributions
 
-**162 merged authored PRs** across **36 external repositories**, **127 in 2026** (verified November 11, 2026): [155 found by GitHub search](https://github.com/search?type=pullrequests&q=author%3Azozo123+is%3Apr+is%3Amerged+-user%3Azozo123+-user%3Aislo-labs+-user%3AIncredibuild-RND+-user%3AEASS-PART-A-2026-X+-user%3AEASS-HIT-PART-B+-user%3AEASS-HIT-PART-A-2024-CLASS-V+-user%3AQuBind) plus [7 Bazel PRs](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara) that landed through Bazel's Copybara import, which closes PRs instead of marking them merged. [Full upstream catalog, all PRs and open work](UPSTREAM.md).
+**155 merged authored PRs** via [GitHub search](https://github.com/search?type=pullrequests&q=author%3Azozo123+is%3Apr+is%3Amerged+-user%3Azozo123+-user%3Aislo-labs+-user%3AIncredibuild-RND+-user%3AEASS-PART-A-2026-X+-user%3AEASS-HIT-PART-B+-user%3AEASS-HIT-PART-A-2024-CLASS-V+-user%3AQuBind), plus **[7 Bazel PRs](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)** landed through Copybara (**162 landed total** across **36 external repositories**; 127 in 2026 — verified November 11, 2026). [Full upstream catalog, all PRs and open work](UPSTREAM.md).
 
 - **[Apache Airflow — 20 merged PRs](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged).** [SandboxToolset](https://github.com/apache/airflow/pull/68847) for agent shell/file tools; [Islo](https://github.com/apache/airflow/pull/71672), [Boat](https://github.com/apache/airflow/pull/71725), [OpenSandbox](https://github.com/apache/airflow/pull/71676) and [OpenShell](https://github.com/apache/airflow/pull/73961) backends; CI work on [compressed image stashes](https://github.com/apache/airflow/pull/73997), [snapshots](https://github.com/apache/airflow/pull/74173) and [dependency cache reuse](https://github.com/apache/airflow/pull/74466).
 - **[OpenClaw Crabbox — 66 merged PRs](https://github.com/openclaw/crabbox/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged).** Sandbox providers, delegated-run lifecycle, [lease heartbeats](https://github.com/openclaw/crabbox/pull/1707), [identity binding](https://github.com/openclaw/crabbox/pull/1158) and [bounded parallel shards](https://github.com/openclaw/crabbox/pull/2935).
@@ -19,7 +25,7 @@ I work on execution infrastructure for AI coding and research agents: isolated e
 - **Also upstream:** [SQLFluff (13)](https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged), [balena-engine (11)](https://github.com/balena-os/balena-engine/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged), [straw (5)](https://github.com/aidenlab/straw/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged), [Omnigent (3)](https://github.com/omnigent-ai/omnigent/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged), [Zed (2)](https://github.com/zed-industries/zed/pulls?q=is%3Apr+author%3Azozo123+is%3Amerged), [Nushell](https://github.com/nushell/nushell/pull/18999), [Pydantic Monty](https://github.com/pydantic/monty/pull/147), and more.
 - **Author-attributed commit integrated through another PR flow:** [Apache Spark UDF worker dispatch](https://github.com/apache/spark/commit/56da062b59f8ae58faa81554c76de49937d2d232). Not included in the total above.
 
-## Playing around
+## Original tools and experiments
 
 - **[ForgeFS](https://github.com/zozo123/forgefs)** — pre-1.0 Rust content-addressed workspaces for concurrent agents. Snapshot-pinned sessions, read-dependency checks, conflict-preserving forks, and auditable release seals. [v0.4.0 released](https://github.com/zozo123/forgefs/releases); not POSIX/FUSE or a Git replacement.
 - **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** — alpha Airflow + agents pipeline from GitHub issues to evidence-bearing, reviewed PRs with human gates. Includes a repeatable offline fixture replay; deployed end-to-end model integration is not claimed.

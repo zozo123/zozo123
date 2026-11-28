@@ -2,7 +2,7 @@
 
 **Verified November 11, 2026** from the connected GitHub search results. These are authored pull requests **merged into other repositories**, excluding the personal account and a defined set of employer/teaching organizations; they are not a count of all submitted PRs or all commits.
 
-- **162 merged authored PRs** across **36 external repositories**; **127 merged in 2026**. This is 155 PRs found by the GitHub search plus 7 Bazel PRs that landed through Bazel's Copybara import, which closes a PR with a link to the landed commit instead of marking it merged.
+- **155 merged authored PRs** found by GitHub search, plus **7 Bazel PRs** landed through Bazel's Copybara import (**162 landed across 36 external repositories**; **127 in 2026**). Copybara closes imported Bazel PRs with a link to the landed commit instead of marking them merged.
 - **18 open PRs** across external repositories at this snapshot; open work is not counted as merged.
 - The author-PR search misses some authored commits integrated via maintainer-owned PRs or mirrors; important verified examples are documented below.
 
