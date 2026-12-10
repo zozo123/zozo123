@@ -1,31 +1,33 @@
 # Public projects and repositories
 
-**Inventory verified: November 28, 2026.** This is a curated navigation page, not a claim that every repository is a production application.
+**Inventory verified: December 9, 2026.** This is a curated navigation page, not a claim that every repository is a production application.
 
-Public GitHub inventory: **283 public repositories** — **73 active original projects**, **37 active forks**, **11 archived originals**, and **162 archived forks**. Private repositories are deliberately excluded from this public index.
+Public GitHub inventory: **287 public repositories** — **75 active original projects**, **39 active forks**, **11 archived originals**, and **162 archived forks**. Private repositories are deliberately excluded from this public index.
 
 ## Start here
 
 - **[ForgeFS](https://github.com/zozo123/forgefs)** — pre-1.0 Rust systems tooling (`v0.4.0`), with candid performance numbers and POSIX-boundary limits.
 - **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)** — Linux and eBPF coding tasks (Harbor format) graded by CBMC proofs, model checking, and in-kernel tests.
-- **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** — alpha AI software-factory workflow with verifiable human gates and an offline fixture replay.
+- **[SWFactory](https://github.com/zozo123/ariflow-swfactory)** — alpha AI software-factory workflow with verifiable human gates and a local fixture replay with no model calls.
+- **[sandboxed-shell](https://github.com/zozo123/sandboxed-shell)** — coding-agent shell commands routed to an OpenShell sandbox; merged into [Snowflake-Labs/coco-skills](https://github.com/Snowflake-Labs/coco-skills/pull/130), with a published [Snowflake guide](https://www.snowflake.com/en/developers/guides/coco-sandboxed-shell-with-openshell/).
 - **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** and **[Cache Is King](https://github.com/zozo123/cache-is-king)** — Go CLIs for profiling agent wait time, BuildKit cache reuse, and Linux page-cache refaults.
 - **[Evidence-Aware MapReduce](https://github.com/zozo123/boltzmann-mapreduce)** — statistical reducer with tracked evidence IDs, traces, and [arXiv:2607.09689](https://arxiv.org/abs/2607.09689).
 - **[T2T vs GRCh38](https://github.com/zozo123/t2t-vs-grch38)** and **[SuperFly](https://github.com/zozo123/fly-fruit-fly)** — computational-genomics and computational-neuroscience work.
 - **[Meta-harness on Islo](https://github.com/zozo123/meta-harness-on-islo)** — deterministic five-task harness-optimization simulation with scripted agents and an Islo stub (explicitly not a real-LLM benchmark).
 
-## All 73 active original public repositories
+## All 75 active original public repositories
 
 Items below are grouped by what they actually demonstrate. 'Prototype', 'simulation', 'proposal' and 'alpha' are meaningful limitations, not interchangeable with validated production integrations.
 
-### Tools, runtimes and integrations (15)
+### Tools, runtimes and integrations (16)
 
 - **[forgefs](https://github.com/zozo123/forgefs)** — Pre-1.0 Rust content-addressed workspaces; snapshot-pinned agent sessions, recorded reads and conflict-preserving forks. Released v0.4.0; not a POSIX filesystem.
 - **[deltaos-gym](https://github.com/zozo123/deltaos-gym)** — Linux and eBPF coding tasks for AI agents in Harbor format, graded by CBMC proofs, model checking, and in-kernel tests with a receipt for every reward.
 - **[ariflow-swfactory](https://github.com/zozo123/ariflow-swfactory)** — Alpha Airflow-orchestrated issue-to-reviewed-PR workflow with policy and human approval gates. Bundled local replay uses scripted fixtures, not live model calls.
 - **[cache-is-king](https://github.com/zozo123/cache-is-king)** — Go CLI (v0.1.0) for BuildKit cache diagnostics and Linux page-cache refaults; includes releases and local reports.
 - **[wasted-cycles](https://github.com/zozo123/wasted-cycles)** — Local-first Go profiler of build/test/CI wait time in coding-agent traces and GitHub Actions.
-- **[sandboxed-shell](https://github.com/zozo123/sandboxed-shell)** — Wrapper for running Snowflake CoCo CLI and Claude Code shell commands inside a local OpenShell or Islo cloud sandbox.
+- **[sandboxed-shell](https://github.com/zozo123/sandboxed-shell)** — Plugin that sends Snowflake CoCo CLI and Claude Code shell commands to an OpenShell sandbox working on a copy of the checkout. The maintained copy lives in [Snowflake-Labs/coco-skills](https://github.com/Snowflake-Labs/coco-skills/tree/main/plugins/sandboxed-shell), with a [Snowflake guide](https://www.snowflake.com/en/developers/guides/coco-sandboxed-shell-with-openshell/); the plugin's limits are listed in its README.
+- **[sf-sandboxed-shell](https://github.com/zozo123/sf-sandboxed-shell)** — Salesforce CLI inside an OpenShell sandbox: the gateway mints the token and the sandbox holds only a placeholder. Tested against a mock org and a real Developer Edition org; any `node` program in the sandbox can use the credential at the pinned host.
 - **[shirudo-codex-poc](https://github.com/zozo123/shirudo-codex-poc)** — Codex release gym POC with real npm, a disposable registry, and a live Shirudo policy change on Boat.
 - **[ibrowse-mcp](https://github.com/zozo123/ibrowse-mcp)** — Early read-only Go MCP server that attaches to an existing Chrome/Chromium session via CDP and records JSONL timelines.
 - **[airflow-provider-sandbox](https://github.com/zozo123/airflow-provider-sandbox)** — Experimental third-party Airflow provider with SandboxOperator/SandboxExecutor and multiple sandbox backends; not Apache Airflow core.
@@ -39,7 +41,7 @@ Items below are grouped by what they actually demonstrate. 'Prototype', 'simulat
 ### Computational science, research and evaluations (10)
 
 - **[boltzmann-mapreduce](https://github.com/zozo123/boltzmann-mapreduce)** — Evidence-aware reduction prototype, [arXiv:2607.09689](https://arxiv.org/abs/2607.09689), and [PDF](https://zozo123.github.io/boltzmann-mapreduce/evidence-aware-reduction.pdf); caller-provided evidence IDs and lineage are not a complete dependence model.
-- **[threebody-closing-the-open](https://github.com/zozo123/threebody-closing-the-open)** — Three-body orbit-continuation and Floquet-stability research code and Letter manuscript (*Continuation Geometry Resolves Apparent Branch Splitting in Unequal-Mass Three-Body Orbits*). Work in progress; completeness applies only to a bounded sampled domain.
+- **[threebody-closing-the-open](https://github.com/zozo123/threebody-closing-the-open)** — Three-body orbit-continuation and Floquet-stability research code and Letter manuscript (*Continuation Geometry Resolves Apparent Branch Splitting in Unequal-Mass Three-Body Orbits*). Work in progress; completeness is not claimed.
 - **[gemma-to-jev](https://github.com/zozo123/gemma-to-jev)** — Rust/Candle Gemma 3 typed-decision research prototype; measured local results and explicit warning about packed-sheet semantic interference.
 - **[fly-fruit-fly](https://github.com/zozo123/fly-fruit-fly)** — SuperFly prototype: fruit-fly connectome-derived RNN controlling a Flybody simulation; selected successful flight and reported 5/10 test flights.
 - **[t2t-vs-grch38](https://github.com/zozo123/t2t-vs-grch38)** — Reproducible GRCh38 vs T2T-CHM13 sequence-composition comparison. CpG-rule windows are not annotated CpG islands.
@@ -49,7 +51,7 @@ Items below are grouped by what they actually demonstrate. 'Prototype', 'simulat
 - **[protein-lab](https://github.com/zozo123/protein-lab)** — Demonstration of peptide structure generation or loading and visualization for an Omnigent-oriented workflow.
 - **[sol-exec-bench](https://github.com/zozo123/sol-exec-bench)** — Proposed reproducible GPU-kernel research campaign; explicitly not an executed benchmark.
 
-### Sandbox experiments and agent demonstrations (21)
+### Sandbox experiments and agent demonstrations (22)
 
 - **[meta-harness-on-islo](https://github.com/zozo123/meta-harness-on-islo)** — Popular five-task deterministic harness-optimization simulation (0/5 to 5/5); scripted agents and an unvalidated Islo stub, not an LLM benchmark.
 - **[meta-harness-on-islo-page](https://github.com/zozo123/meta-harness-on-islo-page)** — Landing page and reproducible write-up for the deterministic meta-harness simulation.
@@ -72,6 +74,7 @@ Items below are grouped by what they actually demonstrate. 'Prototype', 'simulat
 - **[bazel-monty](https://github.com/zozo123/bazel-monty)** — Bazel 9/Pydantic Monty demonstration with reported local cold/cached timings and an Islo build.
 - **[wolfram-fb0](https://github.com/zozo123/wolfram-fb0)** — Local-model NASM/Rule-30 experiment; the three reported attempts were not correct.
 - **[rust-china-conf](https://github.com/zozo123/rust-china-conf)** — Rust robotics safety-gate and seeded stale-observation simulation prepared as a conference demonstration.
+- **[unkernel-llmasm-demos](https://github.com/zozo123/unkernel-llmasm-demos)** — Five recorded terminal demos of unkernel WASM Linux microsandboxes and llm.asm (x86-64 assembly inference), including a 1,320-sandbox stress run with SHA-256 checks; recorded on Boat cloud VMs with exact commands and scope notes.
 
 ### Writing, talks and teaching (18)
 
@@ -122,7 +125,7 @@ Items below are grouped by what they actually demonstrate. 'Prototype', 'simulat
 - [verilog_final_project](https://github.com/zozo123/verilog_final_project) (archived original)
 - [xor-fractal-fb0](https://github.com/zozo123/xor-fractal-fb0) (archived original)
 
-### Active forks (37)
+### Active forks (39)
 
 Forking a repository is not equivalent to authoring its upstream code. The merged contributions are tracked separately in [UPSTREAM.md](UPSTREAM.md).
 
@@ -152,9 +155,11 @@ Forking a repository is not equivalent to authoring its upstream code. The merge
 - [omarchy](https://github.com/zozo123/omarchy) (active fork)
 - [omnigent](https://github.com/zozo123/omnigent) (active fork)
 - [openclaw](https://github.com/zozo123/openclaw) (active fork)
+- [openshell](https://github.com/zozo123/openshell) (active fork)
 - [pequalnp-proofs](https://github.com/zozo123/pequalnp-proofs) (active fork)
 - [pydantic-ai](https://github.com/zozo123/pydantic-ai) (active fork)
 - [rakazo](https://github.com/zozo123/rakazo) (active fork)
+- [sf-skills](https://github.com/zozo123/sf-skills) (active fork)
 - [sfquickstarts](https://github.com/zozo123/sfquickstarts) (active fork)
 - [skillmatic-ai-awesome-agent-skills](https://github.com/zozo123/skillmatic-ai-awesome-agent-skills) (active fork)
 - [spark](https://github.com/zozo123/spark) (active fork)
