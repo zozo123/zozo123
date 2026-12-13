@@ -2,16 +2,18 @@
 
 **Principal Engineer, AI Systems&nbsp;· [Incredibuild](https://incredibuild.com/)**&nbsp;· PhD&nbsp;Physics&nbsp;· HIT&nbsp;Senior&nbsp;Lecturer
 
-### Agents can't grade their own homework
+Hi, I’m Yossi. Glad you’re here. I trained in physics and now build AI systems. I measure inference performance, check code with tests and proofs, and contribute to open source.
 
-I build separate tools for five jobs: a human sets the rules and decides what ships, tests report pass or fail, a snapshot saves the files as the agent saw them, and a sandbox runs the code. The agent gets one job: propose a change. A version merges only if that same version passed the tests and a human approved it.
+### Agents can check their work. They can't approve it.
 
-[Airflow SandboxToolset, merged](https://github.com/apache/airflow/pull/68847) · [Collected Works](https://zozo123.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/)
+Agents propose and verify changes. Tests report pass or fail. A snapshot freezes the files. A sandbox enforces limits. A human decides what ships. Only the version that passed the tests and received human approval can merge.
+
+[Collected Works](https://zozo123.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/admission-stack-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/admission-stack-bright.svg">
-  <img src="assets/admission-stack-bright.svg" alt="Five jobs, the agent gets one: it proposes a change and writes the code. It can't change the rules, edit the tests or set the result, edit the snapshot of files as it saw them, raise its sandbox limits, or approve or merge its own change. A version merges only if that same version passed the tests and a human approved it. Separate tools, not one product.">
+  <img src="assets/admission-stack-bright.svg" alt="Five jobs: the agent proposes and verifies changes, tests report pass or fail, a snapshot freezes the files, a sandbox enforces limits, and a human decides. The agent can't approve its own change.">
 </picture>
 
 <a name="selected-systems--production-proof"></a>
@@ -20,42 +22,42 @@ I build separate tools for five jobs: a human sets the rules and decides what sh
 
 | Role | What it does | Status |
 | --- | --- | --- |
-| SANDBOX | **[Apache Airflow `SandboxToolset`](https://github.com/apache/airflow/pull/68847)** runs agents’ shell and file tools outside Airflow worker processes. Supports [Islo](https://github.com/apache/airflow/pull/71672), [Boat](https://github.com/apache/airflow/pull/71725), [OpenSandbox](https://github.com/apache/airflow/pull/71676) and [OpenShell](https://github.com/apache/airflow/pull/73961). | **Merged upstream** · [22 Airflow PRs](UPSTREAM.md#apacheairflow--22-merged) |
-| SANDBOX | **[sandboxed-shell](https://github.com/zozo123/sandboxed-shell)**: In Snowflake CoCo CLI and Claude Code, only shell commands run in OpenShell on a copy of the project. | CoCo CLI plugin **merged upstream** ([coco-skills #130](https://github.com/Snowflake-Labs/coco-skills/pull/130)) · [Snowflake guide](https://www.snowflake.com/en/developers/guides/coco-sandboxed-shell-with-openshell/) |
-| SANDBOX | **[Apache Spark external UDF dispatch](https://github.com/apache/spark/commit/56da062b59f8ae58faa81554c76de49937d2d232)** routes UDF workers from Spark-owned specs. User class names are never loaded in the Spark JVM; the worker runs outside it. | **Landed upstream** · committed by a Databricks maintainer |
-| SANDBOX | **[Omnigent](https://github.com/omnigent-ai/omnigent)** is a meta-harness over Claude Code, Codex and other agents. Added the Islo sandbox provider; fixed bubblewrap helper lifetime and expired Databricks login exit status. | **Merged upstream** · [#42](https://github.com/omnigent-ai/omnigent/pull/42) · [#10058](https://github.com/omnigent-ai/omnigent/pull/10058) · [#10845](https://github.com/omnigent-ai/omnigent/pull/10845) |
-| SNAPSHOT | **[ForgeFS](https://github.com/zozo123/forgefs)** gives each session a fixed copy of the files. It tracks content with BLAKE3, rejects check-ins based on old versions and keeps both sides of a conflict. | **Pre-1.0** Rust CLI ([v0.4.0](https://github.com/zozo123/forgefs/tree/v0.4.0)); tested against process crashes, not power loss; not POSIX/FUSE |
-| CHECK | **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)**: 6 Linux & eBPF tasks with CBMC proofs, model checking and in-kernel tests. In [v1.0 QA](https://github.com/zozo123/deltaos-gym/blob/main/qa/reports/release-report.json), checks rejected wrong answers and accepted correct ones. | **Open suite** · [QA report](https://github.com/zozo123/deltaos-gym/blob/main/qa/reports/release-report.json) · [live site](https://zozo123.github.io/deltaos-gym/); unsigned per-reward receipts |
-| HUMAN · CHECK | **[CrystalFab](https://github.com/zozo123/crystalfab)** (formerly SWFactory): A human approves the goal and plan. Tests and independent review follow. A human decides whether to merge. | **Alpha**: scripted approvals, no model calls; receipts digest-bound but unsigned · [site](https://zozo123.github.io/crystalfab/) |
+| SANDBOX | **[Apache Airflow `SandboxToolset`](https://github.com/apache/airflow/pull/68847)** runs shell and file tools outside Airflow workers via [Islo](https://github.com/apache/airflow/pull/71672), [Boat](https://github.com/apache/airflow/pull/71725), [OpenSandbox](https://github.com/apache/airflow/pull/71676) and [OpenShell](https://github.com/apache/airflow/pull/73961). | **Merged upstream** · [22 Airflow PRs](UPSTREAM.md#apacheairflow--22-merged) |
+| SANDBOX | **[sandboxed-shell](https://github.com/zozo123/sandboxed-shell)** runs only shell commands in OpenShell on a project copy (CoCo CLI and Claude Code). | CoCo CLI plugin **merged upstream** ([coco-skills #130](https://github.com/Snowflake-Labs/coco-skills/pull/130)) · [Snowflake guide](https://www.snowflake.com/en/developers/guides/coco-sandboxed-shell-with-openshell/) |
+| SANDBOX | **[Apache Spark external UDF dispatch](https://github.com/apache/spark/commit/56da062b59f8ae58faa81554c76de49937d2d232)** runs workers from Spark specs without loading user classes in Spark’s JVM. | **Landed upstream** · committed by a Databricks maintainer |
+| SANDBOX | **[Omnigent](https://github.com/omnigent-ai/omnigent)**: added the Islo sandbox provider; fixed bubblewrap helper lifetime and the exit status for expired Databricks logins. | **Merged upstream** · [#42](https://github.com/omnigent-ai/omnigent/pull/42) · [#10058](https://github.com/omnigent-ai/omnigent/pull/10058) · [#10845](https://github.com/omnigent-ai/omnigent/pull/10845) |
+| SNAPSHOT | **[ForgeFS](https://github.com/zozo123/forgefs)** freezes session files, tracks content with BLAKE3, rejects stale check-ins and preserves both sides of conflicts. | **Pre-1.0** Rust CLI ([v0.4.0](https://github.com/zozo123/forgefs/tree/v0.4.0)); tested for process crashes, not power loss; not POSIX/FUSE |
+| CHECK | **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)**: 6 Linux & eBPF tasks with CBMC proofs, model checking and in-kernel tests. In v1.0 QA, checks accepted correct answers and rejected wrong ones. | **Open suite** · [QA report](https://github.com/zozo123/deltaos-gym/blob/main/qa/reports/release-report.json) · [live site](https://zozo123.github.io/deltaos-gym/); unsigned per-reward receipts |
+| HUMAN · CHECK | **[CrystalFab](https://github.com/zozo123/crystalfab)** (formerly SWFactory): Humans approve the goal and plan, then decide whether to merge after tests and independent review. | **Alpha**: scripted approvals, no model calls; receipts digest-bound but unsigned · [site](https://zozo123.github.io/crystalfab/) |
 
 **Build tools**
 
-- **[Bazel](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)**: stable file order in `bazel-distfile.tar`, a Merkle tree buffer for remote builds, and review labels only after checking every page. **Landed via Copybara**, 7 PRs ([f4f4888](https://github.com/bazelbuild/bazel/commit/f4f488825e40319f242ff84a50704c59966a4d34), [a7c4e98](https://github.com/bazelbuild/bazel/commit/a7c4e98c00c26cdb7461662a961fc161c87b0fce), [d97111e](https://github.com/bazelbuild/bazel/commit/d97111e4712b104c726fb66f7963434cb0457fcc)).
-- **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** measures build, test and CI waits in Codex, Claude Code and Cursor traces; **[Cache Is King](https://github.com/zozo123/cache-is-king)** shows when BuildKit invalidates layers and Linux reloads evicted pages. **Pre-1.0** Go CLIs ([v0.6.1](https://github.com/zozo123/wasted-cycles/releases/tag/v0.6.1), [v0.1.0](https://github.com/zozo123/cache-is-king/releases/tag/v0.1.0)).
+- **[Bazel](UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara)**: deterministic `bazel-distfile.tar` ordering, remote-build Merkle tree buffer, review labels after checking all pages. **Landed via Copybara**, 7 PRs ([f4f4888](https://github.com/bazelbuild/bazel/commit/f4f488825e40319f242ff84a50704c59966a4d34), [a7c4e98](https://github.com/bazelbuild/bazel/commit/a7c4e98c00c26cdb7461662a961fc161c87b0fce), [d97111e](https://github.com/bazelbuild/bazel/commit/d97111e4712b104c726fb66f7963434cb0457fcc)).
+- **[Wasted Cycles](https://github.com/zozo123/wasted-cycles)** measures build, test and CI waits in Codex, Claude Code and Cursor traces; **[Cache Is King](https://github.com/zozo123/cache-is-king)** tracks BuildKit layer invalidation and Linux reloads of evicted pages. **Pre-1.0** Go CLIs ([v0.6.1](https://github.com/zozo123/wasted-cycles/releases/tag/v0.6.1), [v0.1.0](https://github.com/zozo123/cache-is-king/releases/tag/v0.1.0)).
 
-<sub>*Landed via Copybara*: code imported, PR closed without a merge. *Open suite*: public tests with reproducible results. *Pre-1.0*: tagged release, interfaces may change. *Alpha*: experimental workflow with a scripted demo.</sub>
+<sub>*Copybara*: imported, PR closed without merge. *Open suite*: reproducible public tests. *Pre-1.0*: interfaces may change. *Alpha*: scripted demo.</sub>
 
 ## Upstream open source
 
-**170+ landed upstream PRs across 40 external repositories**, including 22 in Apache Airflow and 66 in Crabbox. [Full list and counting method](UPSTREAM.md).
+I’ve landed [170+ PRs across 40 external repositories](UPSTREAM.md), including 22 in Apache Airflow and 66 in Crabbox.
 
-**Open, not merged:** seven PRs opened December 12, 2026, after the snapshot.
+**Open, not merged (December 13, 2026):**
 
-- [vLLM](https://github.com/vllm-project/vllm): hashing prefix-cache blocks ([#73863](https://github.com/vllm-project/vllm/pull/73863)), finding shared prefixes ([#73878](https://github.com/vllm-project/vllm/pull/73878)), scanning multimodal placeholders ([#73883](https://github.com/vllm-project/vllm/pull/73883)), rescanning structured output ([#73886](https://github.com/vllm-project/vllm/pull/73886)) and a one-line bitmask-stride fix ([#73889](https://github.com/vllm-project/vllm/pull/73889)).
-- [Magnitude](https://github.com/magnitudedev/magnitude): a retryable `503 overloaded` response to excess traffic ([#526](https://github.com/magnitudedev/magnitude/pull/526)) and fewer scheduler rescans ([#528](https://github.com/magnitudedev/magnitude/pull/528)).
+- [vLLM](https://github.com/vllm-project/vllm) — 7 awaiting review: prefix-cache hashing ([#73863](https://github.com/vllm-project/vllm/pull/73863)), shared prefixes ([#73878](https://github.com/vllm-project/vllm/pull/73878)), multimodal placeholders ([#73883](https://github.com/vllm-project/vllm/pull/73883)), structured output ([#73886](https://github.com/vllm-project/vllm/pull/73886)), bitmask stride ([#73889](https://github.com/vllm-project/vllm/pull/73889)), request statistics ([#73943](https://github.com/vllm-project/vllm/pull/73943)) and cache eviction/insertion ([#73944](https://github.com/vllm-project/vllm/pull/73944)).
+- [Magnitude](https://github.com/magnitudedev/magnitude) — 2 open: retryable `503 overloaded` ([#526](https://github.com/magnitudedev/magnitude/pull/526)) and fewer scheduler rescans ([#528](https://github.com/magnitudedev/magnitude/pull/528)).
 
-Speedups reported in the PRs are CPU microbenchmarks; no GPU, time-to-first-token or serving-throughput gain is claimed.
+CPU microbenchmarks only; no GPU, time-to-first-token or serving-throughput gains claimed.
 
-<sub>The landed count excludes open PRs, and a merge does not necessarily mean human review or inclusion on `main` ([counting notes](UPSTREAM.md#counting-convention)). Outside the count: an [Apache Spark UDF dispatch commit](https://github.com/apache/spark/commit/56da062b59f8ae58faa81554c76de49937d2d232) landed via a maintainer.</sub>
+<sub>Excluded: open PRs and the maintainer’s [Spark commit](https://github.com/apache/spark/commit/56da062b59f8ae58faa81554c76de49937d2d232). A merge doesn’t imply human review or inclusion on `main` ([counting notes](UPSTREAM.md#counting-convention)).</sub>
 
 ## Papers
 
 **How to check an agent’s work**
 
-- **[Evidence-Aware MapReduce for Forkable Compute](https://arxiv.org/abs/2607.09689)** · arXiv:2607.09689, 2026. Branches can share prompts, code and history. The method rejects overlapping `evidence_ids` to avoid counting evidence twice. [Explorer](https://zozo123.github.io/boltzmann-mapreduce/#explorer) · [Code](https://github.com/zozo123/boltzmann-mapreduce)
-- **[Speculative Sandboxes for Agentic Development](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/acceptance-aware-forkable-compute.pdf)** · Cambridge SRG companion, Oct 2026. Weighs cost separately from starting conditions, accuracy and permission. Finite-world model with audited equations, runtime gains unmeasured. [Math audit](https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes)
-- **[Evidence Frontiers](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf)** · Cambridge SRG follow-up, Oct 2026. Separates what agents try in private from what a controller can verify. Theory and equation audit. [Audit](https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes/physics-guided)
-- **[Your Agent Escaped Without Escaping the Sandbox](https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf)** · Zenity Summit companion, Oct 2026. A scripted agent can change a test result without editing the test. It edits files the test trusts. Replay: keys, folders, network access and results. [Deck & lab](https://github.com/zozo123/nyc-talk)
+- **[Evidence-Aware MapReduce for Forkable Compute](https://arxiv.org/abs/2607.09689)** · arXiv:2607.09689, 2026. Rejects overlapping `evidence_ids` to prevent double counting across branches sharing prompts, code and history. [Explorer](https://zozo123.github.io/boltzmann-mapreduce/#explorer) · [Code](https://github.com/zozo123/boltzmann-mapreduce)
+- **[Speculative Sandboxes for Agentic Development](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/acceptance-aware-forkable-compute.pdf)** · Cambridge SRG companion, Oct 2026. Finite-world model separates cost from starting conditions, accuracy and permission. Equations audited; runtime gains unmeasured. [Math audit](https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes)
+- **[Evidence Frontiers](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf)** · Cambridge SRG follow-up, Oct 2026. Separates what agents try privately from what a controller can verify. Theory and [equation audit](https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes/physics-guided).
+- **[Your Agent Escaped Without Escaping the Sandbox](https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf)** · Zenity Summit companion, Oct 2026. A scripted agent changes test results by editing trusted files, not tests. Replay: keys, folders, network access and results. [Deck & lab](https://github.com/zozo123/nyc-talk)
 
 **Computational science, genomics & physics**
 
@@ -79,3 +81,32 @@ Speedups reported in the PRs are CPU microbenchmarks; no GPU, time-to-first-toke
 Senior Lecturer at Holon Institute of Technology (HIT), teaching [Engineering of Advanced Software Solutions](https://eass-part-a-2026-x.github.io/lecture-notes/). Computational genomics and physical biology research with Baylor College of Medicine, Rice University and Harvard Medical School.
 
 [CV (PDF)](https://yossieliaz.netlify.app/cv/Yossi-Eliaz-CV.pdf)&nbsp;· [Professional site](https://yossieliaz.netlify.app/)&nbsp;· [Research index](https://yossieliaz.netlify.app/research/)&nbsp;· [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/)
+
+<details><summary>agent mode — strict</summary>
+
+yossi eliaz, principal engineer, ai systems at incredibuild. phd in physics. senior lecturer at hit.<br>
+focus: inference performance, formal verification, upstream open source.<br>
+rule: merge(v) iff pass(v) + human approved(v); same version.
+
+human: sets rules, approves or rejects v.<br>
+check: tests v, reports pass or fail.<br>
+snapshot: freezes files as seen by agent.<br>
+sandbox: isolates code, enforces limits.<br>
+agent: proposes and verifies changes, cannot approve.
+
+airflow: sandboxtoolset merged<br>
+sandboxed-shell: coco cli plugin merged<br>
+spark udf dispatch: landed upstream<br>
+omnigent: merged<br>
+forgefs: pre-1.0<br>
+deltaos gym: open suite<br>
+crystalfab: alpha, scripted approvals, no model calls<br>
+vllm: 7 prs open, awaiting review (2026-12-13)<br>
+magnitude: 2 prs open (2026-12-13)
+
+human: https://yossieliaz.netlify.app/<br>
+agent: https://yossieliaz.netlify.app/?mode=agent<br>
+text: https://yossieliaz.netlify.app/agent.txt<br>
+index: https://yossieliaz.netlify.app/llms.txt
+
+</details>
