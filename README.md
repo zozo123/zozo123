@@ -4,14 +4,14 @@
 
 ### Agents can't grade their own homework
 
-I build separate tools that isolate AI-written code, save what the agent saw, and run tests it can't change. A human decides what ships.
+I build separate tools for five jobs: a human sets the rules and decides what ships, tests report pass or fail, a snapshot saves the files as the agent saw them, and a sandbox runs the code. The agent gets one job: propose a change. A version merges only if that same version passed the tests and a human approved it.
 
 [Airflow SandboxToolset, merged](https://github.com/apache/airflow/pull/68847) · [Collected Works](https://zozo123.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yossi-eliaz/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/admission-stack-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/admission-stack-bright.svg">
-  <img src="assets/admission-stack-bright.svg" alt="An agent proposes code. A human decides whether to merge it. The agent can’t change the tests, edit the saved copy of what it saw, or control its sandbox. Separate tools, not one product.">
+  <img src="assets/admission-stack-bright.svg" alt="Five jobs, the agent gets one: it proposes a change and writes the code. It can't change the rules, edit the tests or set the result, edit the snapshot of files as it saw them, raise its sandbox limits, or approve or merge its own change. A version merges only if that same version passed the tests and a human approved it. Separate tools, not one product.">
 </picture>
 
 <a name="selected-systems--production-proof"></a>
@@ -22,9 +22,9 @@ I build separate tools that isolate AI-written code, save what the agent saw, an
 | --- | --- | --- |
 | SANDBOX | **[Apache Airflow `SandboxToolset`](https://github.com/apache/airflow/pull/68847)** runs agents’ shell and file tools outside Airflow worker processes. Supports [Islo](https://github.com/apache/airflow/pull/71672), [Boat](https://github.com/apache/airflow/pull/71725), [OpenSandbox](https://github.com/apache/airflow/pull/71676) and [OpenShell](https://github.com/apache/airflow/pull/73961). | **Merged upstream** · [22 Airflow PRs](UPSTREAM.md#apacheairflow--22-merged) |
 | SANDBOX | **[sandboxed-shell](https://github.com/zozo123/sandboxed-shell)**: In Snowflake CoCo CLI and Claude Code, only shell commands run in OpenShell on a copy of the project. | CoCo CLI plugin **merged upstream** ([coco-skills #130](https://github.com/Snowflake-Labs/coco-skills/pull/130)) · [Snowflake guide](https://www.snowflake.com/en/developers/guides/coco-sandboxed-shell-with-openshell/) |
-| MEMORY | **[ForgeFS](https://github.com/zozo123/forgefs)** gives each session a fixed copy of the files. It tracks content with BLAKE3, rejects check-ins based on old versions and keeps both sides of a conflict. | **Pre-1.0** Rust CLI ([v0.4.0](https://github.com/zozo123/forgefs/tree/v0.4.0)); tested against process crashes, not power loss; not POSIX/FUSE |
+| SNAPSHOT | **[ForgeFS](https://github.com/zozo123/forgefs)** gives each session a fixed copy of the files. It tracks content with BLAKE3, rejects check-ins based on old versions and keeps both sides of a conflict. | **Pre-1.0** Rust CLI ([v0.4.0](https://github.com/zozo123/forgefs/tree/v0.4.0)); tested against process crashes, not power loss; not POSIX/FUSE |
 | CHECK | **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)**: 6 Linux & eBPF tasks with CBMC proofs, model checking and in-kernel tests. In [v1.0 QA](https://github.com/zozo123/deltaos-gym/blob/main/qa/reports/release-report.json), checks rejected wrong answers and accepted correct ones. | **Open suite** · [QA report](https://github.com/zozo123/deltaos-gym/blob/main/qa/reports/release-report.json) · [live site](https://zozo123.github.io/deltaos-gym/); unsigned per-reward receipts |
-| CHECK | **[CrystalFab](https://github.com/zozo123/crystalfab)** (formerly SWFactory): A human approves the goal and plan. Tests and independent review follow. A human decides whether to merge. | **Alpha**: scripted approvals, no model calls; receipts digest-bound but unsigned · [site](https://zozo123.github.io/crystalfab/) |
+| HUMAN · CHECK | **[CrystalFab](https://github.com/zozo123/crystalfab)** (formerly SWFactory): A human approves the goal and plan. Tests and independent review follow. A human decides whether to merge. | **Alpha**: scripted approvals, no model calls; receipts digest-bound but unsigned · [site](https://zozo123.github.io/crystalfab/) |
 
 **Build tools**
 

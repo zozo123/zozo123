@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="612" viewBox="0 0 1200 612" role="img" aria-labelledby="t d">
-<title id="t">How I keep agents honest</title>
-<desc id="d">An agent writes code and proposes a change. It can’t edit the tests, change the saved copy of the files it saw, or control the temporary sandbox where its code runs. A human decides whether to merge. These are separate tools, not one product.</desc>
+<title id="t">Five jobs. The agent gets one.</title>
+<desc id="d">Five jobs, the agent gets one: it proposes a change and writes the code. It can't change the rules, edit the tests or set the result, edit the snapshot of files as it saw them, raise its sandbox limits, or approve or merge its own change. A version merges only if that same version passed the tests and a human approved it. Separate tools, not one product.</desc>
 <rect width="1200" height="612" fill="#FAF9F6"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Liberation Sans', sans-serif">
 <line x1="148" y1="69" x2="148" y2="516" stroke="#A9CFC8" stroke-width="1.25" stroke-dasharray="12 5 2 5"/>
@@ -41,27 +41,30 @@
 <line x1="148" y1="89" x2="148" y2="173" stroke="#13212A" stroke-width="1" opacity="0.45"/>
 <line x1="110" y1="173" x2="148" y2="128" stroke="#13212A" stroke-width="1" opacity="0.45"/>
 <line x1="186" y1="173" x2="148" y2="128" stroke="#13212A" stroke-width="1" opacity="0.45"/>
-<text x="264" y="72" font-size="21" font-weight="600" fill="#56646C" letter-spacing="2.4">WHO</text>
+<text x="264" y="72" font-size="21" font-weight="600" fill="#56646C" letter-spacing="2.4">ROLE</text>
 <text x="462" y="72" font-size="21" font-weight="600" fill="#56646C" letter-spacing="2.4">JOB</text>
-<text x="1128" y="72" font-size="21" font-weight="600" fill="#56646C" letter-spacing="2.4" text-anchor="end">RULE</text>
+<text x="780" y="72" font-size="21" font-weight="600" fill="#56646C" letter-spacing="2.4">THE AGENT CAN’T</text>
 <text x="264" y="149" font-size="30" font-weight="700" fill="#13212A" letter-spacing="1">HUMAN</text>
 <text x="462" y="132" font-size="23" font-weight="600" fill="#13212A">Decides what ships</text>
-<text x="462" y="160" font-size="20" font-weight="400" fill="#56646C">Approves and merges</text>
+<text x="462" y="160" font-size="20" font-weight="400" fill="#56646C">Sets the rules</text>
+<text x="780" y="146" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">Change</tspan> the rules</text>
 <text x="264" y="233" font-size="30" font-weight="700" fill="#13212A" letter-spacing="1">CHECK</text>
-<text x="462" y="216" font-size="23" font-weight="600" fill="#13212A">Pass or fail</text>
-<text x="462" y="244" font-size="20" font-weight="400" fill="#56646C">Tests the agent can’t edit</text>
-<text x="780" y="230" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">The agent can’t</tspan> grade its own work.</text>
-<text x="264" y="317" font-size="30" font-weight="700" fill="#13212A" letter-spacing="1">MEMORY</text>
+<text x="462" y="216" font-size="23" font-weight="600" fill="#13212A">Tests the change</text>
+<text x="462" y="244" font-size="20" font-weight="400" fill="#56646C">Reports pass or fail</text>
+<text x="780" y="230" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">Edit</tspan> the tests or <tspan fill="#BA3E2A" font-weight="600">set</tspan> the result</text>
+<text x="264" y="317" font-size="30" font-weight="700" fill="#13212A" letter-spacing="1">SNAPSHOT</text>
 <text x="462" y="300" font-size="23" font-weight="600" fill="#13212A">Saves the files</text>
-<text x="462" y="328" font-size="20" font-weight="400" fill="#56646C">as the agent saw them</text>
-<text x="780" y="314" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">The agent can’t</tspan> edit the saved copy.</text>
+<text x="462" y="328" font-size="20" font-weight="400" fill="#56646C">Exactly as the agent saw them</text>
+<text x="780" y="314" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">Edit</tspan> the snapshot</text>
 <text x="264" y="401" font-size="30" font-weight="700" fill="#13212A" letter-spacing="1">SANDBOX</text>
 <text x="462" y="384" font-size="23" font-weight="600" fill="#13212A">Runs the code</text>
 <text x="462" y="412" font-size="20" font-weight="400" fill="#56646C">Isolated and temporary</text>
-<text x="780" y="398" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">The agent can’t</tspan> control the sandbox.</text>
+<text x="780" y="398" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">Raise</tspan> its own limits</text>
 <text x="264" y="485" font-size="30" font-weight="700" fill="#BA3E2A" letter-spacing="1">AGENT</text>
-<text x="462" y="468" font-size="23" font-weight="600" fill="#13212A">Writes the code</text>
-<text x="462" y="496" font-size="20" font-weight="400" fill="#56646C">Proposes a change</text>
-<text x="72" y="572" font-size="24" font-weight="400" fill="#56646C"><tspan font-weight="700" fill="#13212A">How I keep agents honest.</tspan> Separate tools, not one product.</text>
+<text x="462" y="468" font-size="23" font-weight="600" fill="#13212A">Proposes a change</text>
+<text x="462" y="496" font-size="20" font-weight="400" fill="#56646C">Writes the code</text>
+<text x="780" y="482" font-size="21" font-weight="500" fill="#13212A"><tspan fill="#BA3E2A" font-weight="600">Approve or merge</tspan> its own change</text>
+<text x="72" y="556" font-size="24" font-weight="400" fill="#56646C"><tspan font-weight="700" fill="#13212A">Five jobs. The agent gets one.</tspan> Separate tools, not one product.</text>
+<text x="72" y="589" font-size="21" font-weight="400" fill="#56646C">A version merges only if that same version passed the tests and a human approved it.</text>
 </g>
 </svg>
