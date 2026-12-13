@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="612" viewBox="0 0 1200 612" role="img" aria-labelledby="t d">
+<title id="t">Admission stack: writer ≠ host, writer ≠ memory, writer ≠ verdict</title>
+<desc id="d">A conceptual map of separate systems, not an integrated runtime. Five layers, top to bottom. HUMAN owns what lands: approves intent, decides the merge. VERDICT owns what counts as passing: graders the agent cannot edit. MEMORY owns what the agent read: pinned workspaces. HOST owns where code runs: disposable sandboxes. WRITER, the coding agent, owns the change it proposes. Invariant: writer ≠ host, writer ≠ memory, writer ≠ verdict.</desc>
+<rect width="1200" height="612" fill="#FAF9F6"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Liberation Sans', sans-serif">
+<line x1="148" y1="69" x2="148" y2="516" stroke="#A9CFC8" stroke-width="1.25" stroke-dasharray="12 5 2 5"/>
+<line x1="248" y1="96" x2="1128" y2="96" stroke="#13212A" stroke-width="1.5"/>
+<line x1="248" y1="180" x2="1128" y2="180" stroke="#D3D8D7" stroke-width="1.25"/>
+<line x1="248" y1="264" x2="1128" y2="264" stroke="#D3D8D7" stroke-width="1.25"/>
+<line x1="248" y1="348" x2="1128" y2="348" stroke="#D3D8D7" stroke-width="1.25"/>
+<line x1="72" y1="432" x2="1128" y2="432" stroke="#D9533B" stroke-width="2"/>
+<line x1="72" y1="516" x2="1128" y2="516" stroke="#13212A" stroke-width="1.5"/>
+<polygon points="72,451 110,447 186,447 224,451 186,455 110,455" fill="#FEEFEA" stroke="#CF5640" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,451 110,455 110,516 72,512" fill="#FBDAD1" stroke="#CF5640" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="110,455 186,455 186,516 110,516" fill="#F5B9A9" stroke="#CF5640" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="186,455 224,451 224,512 186,516" fill="#EA917C" stroke="#CF5640" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,359 110,355 186,355 224,359 186,363 110,363" fill="#EAF5F2" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,359 110,363 110,417 72,413" fill="#D2EAE5" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="110,363 186,363 186,417 110,417" fill="#A9D7CF" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="186,363 224,359 224,413 186,417" fill="#78BBB0" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,275 110,271 186,271 224,275 186,279 110,279" fill="#EAF5F2" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,275 110,279 110,341 72,337" fill="#D2EAE5" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="110,279 186,279 186,341 110,341" fill="#A9D7CF" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="186,279 224,275 224,337 186,341" fill="#78BBB0" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,191 110,187 186,187 224,191 186,195 110,195" fill="#EAF5F2" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,191 110,195 110,257 72,253" fill="#D2EAE5" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="110,195 186,195 186,257 110,257" fill="#A9D7CF" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="186,195 224,191 224,253 186,257" fill="#78BBB0" stroke="#2B8981" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="72,169 110,173 148,89" fill="#EEEFEE" stroke="#13212A" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="110,173 186,173 148,89" fill="#F8F8F6" stroke="#13212A" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="186,173 224,169 148,89" fill="#DFE2E2" stroke="#13212A" stroke-width="1.5" stroke-linejoin="round"/>
+<!-- facet-cuts: central refinement -->
+<line x1="110" y1="257" x2="186" y2="195" stroke="#2B8981" stroke-width="1" opacity="0.45"/>
+<line x1="186" y1="257" x2="224" y2="191" stroke="#2B8981" stroke-width="1" opacity="0.45"/>
+<line x1="110" y1="279" x2="186" y2="341" stroke="#2B8981" stroke-width="1" opacity="0.45"/>
+<line x1="72" y1="275" x2="110" y2="341" stroke="#2B8981" stroke-width="1" opacity="0.45"/>
+<line x1="110" y1="417" x2="186" y2="363" stroke="#2B8981" stroke-width="1" opacity="0.45"/>
+<line x1="186" y1="417" x2="224" y2="359" stroke="#2B8981" stroke-width="1" opacity="0.45"/>
+<line x1="110" y1="516" x2="186" y2="455" stroke="#CF5640" stroke-width="1" opacity="0.45"/>
+<line x1="72" y1="512" x2="110" y2="455" stroke="#CF5640" stroke-width="1" opacity="0.45"/>
+<line x1="148" y1="89" x2="148" y2="173" stroke="#13212A" stroke-width="1" opacity="0.45"/>
+<line x1="110" y1="173" x2="148" y2="128" stroke="#13212A" stroke-width="1" opacity="0.45"/>
+<line x1="186" y1="173" x2="148" y2="128" stroke="#13212A" stroke-width="1" opacity="0.45"/>
+<text x="296" y="72" font-size="20" font-weight="600" fill="#56646C" letter-spacing="2.4">LAYER</text>
+<text x="520" y="72" font-size="20" font-weight="600" fill="#56646C" letter-spacing="2.4">OWNS</text>
+<text x="984" y="72" font-size="20" font-weight="600" fill="#56646C" text-anchor="middle" letter-spacing="2.4">INVARIANT</text>
+<text x="296" y="150" font-size="32" font-weight="700" fill="#13212A" letter-spacing="1.6">HUMAN</text>
+<text x="520" y="135" font-size="22" font-weight="500" fill="#13212A">what lands</text>
+<text x="520" y="162" font-size="20" font-weight="400" fill="#56646C">approves intent, decides the merge</text>
+<text x="296" y="234" font-size="32" font-weight="700" fill="#13212A" letter-spacing="1.6">VERDICT</text>
+<text x="520" y="219" font-size="22" font-weight="500" fill="#13212A">what counts as passing</text>
+<text x="520" y="246" font-size="20" font-weight="400" fill="#56646C">graders the agent cannot edit</text>
+<text x="964" y="233" font-size="24" font-weight="500" fill="#BA3E2A" text-anchor="end">writer</text>
+<g stroke="#BA3E2A" stroke-width="4" stroke-linecap="round"><line x1="973" y1="218" x2="995" y2="218"/><line x1="973" y1="230" x2="995" y2="230"/><line x1="989" y1="210" x2="979" y2="238"/></g>
+<text x="1004" y="233" font-size="24" font-weight="600" fill="#13212A">verdict</text>
+<text x="296" y="318" font-size="32" font-weight="700" fill="#13212A" letter-spacing="1.6">MEMORY</text>
+<text x="520" y="303" font-size="22" font-weight="500" fill="#13212A">what the agent read</text>
+<text x="520" y="330" font-size="20" font-weight="400" fill="#56646C">pinned workspaces</text>
+<text x="964" y="317" font-size="24" font-weight="500" fill="#BA3E2A" text-anchor="end">writer</text>
+<g stroke="#BA3E2A" stroke-width="4" stroke-linecap="round"><line x1="973" y1="302" x2="995" y2="302"/><line x1="973" y1="314" x2="995" y2="314"/><line x1="989" y1="294" x2="979" y2="322"/></g>
+<text x="1004" y="317" font-size="24" font-weight="600" fill="#13212A">memory</text>
+<text x="296" y="402" font-size="32" font-weight="700" fill="#13212A" letter-spacing="1.6">HOST</text>
+<text x="520" y="387" font-size="22" font-weight="500" fill="#13212A">where code runs</text>
+<text x="520" y="414" font-size="20" font-weight="400" fill="#56646C">disposable sandboxes</text>
+<text x="964" y="401" font-size="24" font-weight="500" fill="#BA3E2A" text-anchor="end">writer</text>
+<g stroke="#BA3E2A" stroke-width="4" stroke-linecap="round"><line x1="973" y1="386" x2="995" y2="386"/><line x1="973" y1="398" x2="995" y2="398"/><line x1="989" y1="378" x2="979" y2="406"/></g>
+<text x="1004" y="401" font-size="24" font-weight="600" fill="#13212A">host</text>
+<text x="296" y="486" font-size="32" font-weight="700" fill="#BA3E2A" letter-spacing="1.6">WRITER</text>
+<text x="520" y="471" font-size="22" font-weight="500" fill="#13212A">the change it proposes</text>
+<text x="520" y="498" font-size="20" font-weight="400" fill="#56646C">the coding agent</text>
+<text x="72" y="564" font-size="20" fill="#56646C"><tspan font-weight="700" fill="#13212A">Admission stack</tspan> — a conceptual map of separate systems, not an integrated runtime.</text>
+</g>
+</svg>
