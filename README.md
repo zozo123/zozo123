@@ -28,7 +28,7 @@ Agents propose and verify changes. Tests report pass or fail. A snapshot freezes
 | SANDBOX | **[Omnigent](https://github.com/omnigent-ai/omnigent)**: added the Islo sandbox provider; fixed bubblewrap helper lifetime and the exit status for expired Databricks logins. | **Merged upstream** · [#42](https://github.com/omnigent-ai/omnigent/pull/42) · [#10058](https://github.com/omnigent-ai/omnigent/pull/10058) · [#10845](https://github.com/omnigent-ai/omnigent/pull/10845) |
 | SNAPSHOT | **[ForgeFS](https://github.com/zozo123/forgefs)** freezes session files, tracks content with BLAKE3, rejects stale check-ins and preserves both sides of conflicts. | **Pre-1.0** Rust CLI ([v0.4.0](https://github.com/zozo123/forgefs/tree/v0.4.0)); tested for process crashes, not power loss; not POSIX/FUSE |
 | CHECK | **[DeltaOS Gym](https://github.com/zozo123/deltaos-gym)**: 6 Linux & eBPF tasks with CBMC proofs, model checking and in-kernel tests. In v1.0 QA, checks accepted correct answers and rejected wrong ones. | **Open suite** · [QA report](https://github.com/zozo123/deltaos-gym/blob/main/qa/reports/release-report.json) · [live site](https://zozo123.github.io/deltaos-gym/); unsigned per-reward receipts |
-| HUMAN · CHECK | **[CrystalFab](https://github.com/zozo123/crystalfab)** (formerly SWFactory): Humans approve the goal and plan, then decide whether to merge after tests and independent review. | **Alpha**: scripted approvals, no model calls; receipts digest-bound but unsigned · [site](https://zozo123.github.io/crystalfab/) |
+| HUMAN · CHECK | **[CrystalFab](https://github.com/zozo123/crystalfab)** (formerly SWFactory): Humans approve the goal and plan, then decide whether to merge after tests and independent review. | **Alpha, zero-install**: paste one prompt, your harness brings it in; scripted approvals, no model calls; receipts digest-bound but unsigned · [site](https://zozo123.github.io/crystalfab/) |
 
 **Build tools**
 
@@ -41,10 +41,11 @@ Agents propose and verify changes. Tests report pass or fail. A snapshot freezes
 
 I’ve landed [170+ PRs across 40 external repositories](UPSTREAM.md), including 22 in Apache Airflow and 66 in Crabbox.
 
-**Open, not merged (December 13, 2026):**
+**Merged December 14, 2026:** [vLLM #73889](https://github.com/vllm-project/vllm/pull/73889) bitmask-stride crash fix (formal hunt); [Magnitude #526](https://github.com/magnitudedev/magnitude/pull/526) inference admission limit.
 
-- [vLLM](https://github.com/vllm-project/vllm) — 7 awaiting review: prefix-cache hashing ([#73863](https://github.com/vllm-project/vllm/pull/73863)), shared prefixes ([#73878](https://github.com/vllm-project/vllm/pull/73878)), multimodal placeholders ([#73883](https://github.com/vllm-project/vllm/pull/73883)), structured output ([#73886](https://github.com/vllm-project/vllm/pull/73886)), bitmask stride ([#73889](https://github.com/vllm-project/vllm/pull/73889)), request statistics ([#73943](https://github.com/vllm-project/vllm/pull/73943)) and cache eviction/insertion ([#73944](https://github.com/vllm-project/vllm/pull/73944)).
-- [Magnitude](https://github.com/magnitudedev/magnitude) — 2 open: retryable `503 overloaded` ([#526](https://github.com/magnitudedev/magnitude/pull/526)) and fewer scheduler rescans ([#528](https://github.com/magnitudedev/magnitude/pull/528)).
+**Open, not merged (December 14, 2026):** [vLLM](https://github.com/vllm-project/vllm) 6 awaiting review ([#73863](https://github.com/vllm-project/vllm/pull/73863), [#73878](https://github.com/vllm-project/vllm/pull/73878), [#73883](https://github.com/vllm-project/vllm/pull/73883), [#73886](https://github.com/vllm-project/vllm/pull/73886), [#73943](https://github.com/vllm-project/vllm/pull/73943), [#73944](https://github.com/vllm-project/vllm/pull/73944)); [Magnitude](https://github.com/magnitudedev/magnitude) 1 open ([#528](https://github.com/magnitudedev/magnitude/pull/528)).
+
+Published: [receipt-kit](https://github.com/zozo123/receipt-kit), [agent-isolation-scoreboard](https://github.com/zozo123/agent-isolation-scoreboard) (method only).
 
 CPU microbenchmarks only; no GPU, time-to-first-token or serving-throughput gains claimed.
 
@@ -100,9 +101,11 @@ spark udf dispatch: landed upstream<br>
 omnigent: merged<br>
 forgefs: pre-1.0<br>
 deltaos gym: open suite<br>
-crystalfab: alpha, scripted approvals, no model calls<br>
-vllm: 7 prs open, awaiting review (2026-12-13)<br>
-magnitude: 2 prs open (2026-12-13)
+crystalfab: alpha, zero-install, scripted approvals, no model calls<br>
+receipt-kit: published, claimed vs measured<br>
+agent-isolation-scoreboard: published, method only<br>
+vllm: #73889 merged; 6 prs open, awaiting review (2026-12-14)<br>
+magnitude: #526 merged; 1 pr open (2026-12-14)
 
 human: https://yossieliaz.netlify.app/<br>
 agent: https://yossieliaz.netlify.app/?mode=agent<br>
